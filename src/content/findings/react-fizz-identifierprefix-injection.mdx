@@ -1,0 +1,87 @@
+---
+title: "Unescaped identifierPrefix in React Fizz streamed HTML"
+description: "React Fizz (react-dom 19.3.1) finding: identifierPrefix is never escaped before being written into streamed HTML."
+tested: "react-dom 19.3.1"
+published: "2026-11-22"
+illustration: "stream"
+shortTitle: "React Fizz streaming"
+titleHtml: "Unescaped <code>identifierPrefix</code> in React Fizz streamed HTML"
+listTitle: "Unescaped identifierPrefix in React Fizz streamed HTML (react-dom 19.3.1)"
+order: 5
+toc:
+  - id: environment
+    label: "Environment"
+  - id: how-it-works
+    label: "How it works"
+  - id: why-i-think-this-is-an-oversight
+    label: "Why I think this is an oversight"
+  - id: limits-impact
+    label: "Limits / impact"
+---
+
+While reading the Fizz server renderer in **react-dom 19.3.1**, I noticed that the `identifierPrefix` option is never escaped before it gets written into the streamed HTML. It ends up inside HTML attributes and inside JavaScript strings in the inline `<script>` tags React emits for Suspense boundaries.
+
+<section id="environment">
+
+<h2><a href="#environment">Environment</a></h2>
+
+```
+Node.js v26.13.1
+react@19.3.1
+react-dom@19.3.1
+```
+
+</section>
+
+<section id="how-it-works">
+
+<h2><a href="#how-it-works">How it works</a></h2>
+
+File:
+
+```
+packages/react-dom-bindings/src/server/ReactFizzConfigDOM.js
+```
+
+`createResumableState` stores the prefix as-is. Then `createRenderState` builds three chunks from it with plain string concatenation:
+
+```
+placeholderPrefix: stringToPrecomputedChunk(idPrefix + 'P:')
+segmentPrefix:     stringToPrecomputedChunk(idPrefix + 'S:')
+boundaryPrefix:    stringToPrecomputedChunk(idPrefix + 'B:')
+```
+
+Those chunks are written straight to the stream by `writeStartPendingSuspenseBoundary`, `writeCompletedSegmentInstruction`, `writeCompletedBoundaryInstruction` and `writeClientRenderBoundaryInstruction`. So the prefix lands in these places:
+
+```
+<template id="{prefix}B:0">          HTML attribute
+<div hidden id="{prefix}S:0">        HTML attribute on a live element
+$RC("{prefix}B:0","{prefix}S:0")     JS string in an inline script (confirmed with the PoC)
+$RS("{prefix}S:0","{prefix}P:0")     JS string in an inline script (same code path, found in source)
+$RX("{prefix}B:0", ...)              JS string in an inline script (same code path, found in source)
+{prefix}P:                           placeholder / HTML attribute (found in source)
+```
+
+</section>
+
+<section id="why-i-think-this-is-an-oversight">
+
+<h2><a href="#why-i-think-this-is-an-oversight">Why I think this is an oversight</a></h2>
+
+React already escapes this exact prefix elsewhere. The shell id (`'_' + idPrefix + 'R_'`) goes through `escapeTextForBrowser`, and so does `nonce`. In my PoC output you can see both in the same response:
+
+```
+<script id="_&quot;...R_">   (escaped)
+$RC("...")                    (not escaped)
+<div hidden id="...">         (not escaped)
+```
+
+</section>
+
+<section id="limits-impact">
+
+<h2><a href="#limits-impact">Limits / impact</a></h2>
+
+To be upfront about the limits: apps that don't set `identifierPrefix`, or hardcode it, are not affected, and a strict CSP without `'unsafe-inline'` blocks the payload. I'd rate it CVSS 3.1 4.7 Medium for React itself (`AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N`), and 6.1 for an app that takes the prefix from the URL.
+
+</section>

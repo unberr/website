@@ -1,0 +1,92 @@
+---
+title: "Remote code execution in ThinkPHP 8.1.4 via template selection"
+description: "ThinkPHP 8.1.4 test app finding: remote code execution through user-controlled template selection."
+tested: "ThinkPHP 8.1.4 test app"
+published: "2026-12-14"
+illustration: "template"
+shortTitle: "ThinkPHP template selection"
+titleHtml: "Remote code execution through template selection in a ThinkPHP 8.1.4 test app"
+listTitle: "Remote code execution through template selection in a ThinkPHP 8.1.4 test app"
+order: 1
+toc:
+  - id: summary
+    label: "Summary"
+  - id: details
+    label: "Details"
+  - id: what-i-observed
+    label: "What I observed"
+  - id: impact
+    label: "Impact"
+  - id: fix
+    label: "Fix"
+---
+
+<section id="summary">
+
+<h2><a href="#summary">Summary</a></h2>
+
+While testing a ThinkPHP 8.1.4 application, I saw PHP run from the application’s own error log. The code ran when the template engine rendered the log as a view.
+
+The key detail was in a controller I wrote for the test. It let a request parameter choose the template. I didn’t establish that a fresh ThinkPHP installation exposes the same behavior.
+
+</section>
+
+<section id="details">
+
+<h2><a href="#details">Details</a></h2>
+
+I ran the application on PHP 8.5.4 with `topthink/framework 8.1.4`, `topthink/think-view 2.0.5` and `topthink/think-template 3.0.2`.
+
+A controller can pass a page title to a view or use that title to choose a view. In the first case, the title fills a field in a template the application has already selected. In the second, it can determine which file the template engine reads.
+
+My controller gave the client that second choice. In the configuration I tested, the engine accepted files outside the views directory and evaluated embedded PHP.
+
+</section>
+
+<section id="what-i-observed">
+
+<h2><a href="#what-i-observed">What I observed</a></h2>
+
+In the first test, the engine executed PHP from an uploaded file. That left me with a question. Would disabling uploads have prevented code execution?
+
+In the second test, the engine executed PHP from an error log. The application had written request data to the log during normal error handling. Writing the entry didn’t run the PHP. Rendering the file did.
+
+Both tests pointed to the same fix. The controller needed to limit which files could become templates.
+
+</section>
+
+<section id="impact">
+
+<h2><a href="#impact">Impact</a></h2>
+
+A remote client could run code with the permissions of the application’s PHP process. That outcome depended on the controller accepting a client-selected template, the renderer being able to read a file whose contents the client could influence, and the engine evaluating PHP in that file.
+
+For anyone reviewing a ThinkPHP application, the first place I’d look is where the controller chooses a view. Who decides which file the renderer opens?
+
+</section>
+
+<section id="fix">
+
+<h2><a href="#fix">Fix</a></h2>
+
+Keep the view names in application code. If users need to choose a page, map each supported page identifier to a fixed view.
+
+```
+$views = [
+    'home' => 'index/home',
+    'help' => 'index/help',
+];
+
+$page = request()->get('page', 'home');
+if (!is_string($page) || !isset($views[$page])) {
+    abort(404);
+}
+
+return view($views[$page]);
+```
+
+With this mapping, a missing page identifier selects the home page. A regression test should verify that each supported identifier selects its assigned view and that unknown values return a 404 before rendering starts.
+
+Also restrict template loading to trusted directories, keep logs and uploads outside those directories, and disable embedded PHP where the application permits it.
+
+</section>

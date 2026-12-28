@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => (path === "/" ? base : `${base}${path.replace(/^\//, "")}`);
+---
+
+<BaseLayout
+  title="Page not found"
+  canonicalPath="/"
+  noSocial={true}
+  noindex={true}
+  noFonts={true}
+>
+<main class="lost max-w-[42rem] text-center py-8">
+  <svg class="w-[min(100%,440px)]" viewBox="0 0 440 235" aria-hidden="true">
+    <g fill="none" stroke="#888" stroke-width="2" stroke-linejoin="round">
+      <path id="four" d="M92 159v39H62v-39H5v-26l57-83h30v83h18v26ZM62 133V93l-27 40Z"/>
+      <use href="#four" x="325"/>
+      <path stroke-dasharray="3 7" d="M123 190Q180 91 233 170T321 98"/>
+    </g>
+    <g transform="rotate(-12 220 170)">
+      <path fill="#ccc" d="M171 202v-57q0-24 24-24h50q24 0 24 24v57Z"/>
+      <circle cx="220" cy="108" r="52" fill="white"/>
+      <g fill="#0e0e0e">
+        <circle cx="214" cy="95" r="4"/><circle cx="246" cy="98" r="4"/>
+        <ellipse cx="231" cy="108" rx="5" ry="6"/>
+      </g>
+      <path d="M210 165v13m20-13v13" stroke="#555" stroke-width="3"/>
+    </g>
+    <text x="269" y="52" font-family="monospace" font-size="44" fill="#508DCC">?</text>
+  </svg>
+  <h1>404 · Page not found</h1>
+  <p>This link may be out of date.</p>
+  <a class="inline-block p-[.6em]" href={withBase("/")}>← Home</a> <a class="inline-block p-[.6em]" href={withBase("/findings/")}>Browse findings →</a>
+</main>
+</BaseLayout>

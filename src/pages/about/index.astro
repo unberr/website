@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="About"
+  description="About David (Unber), his background in networking and Linux, programming languages and skills."
+  preview="about"
+  canonicalPath="/about/"
+  activePage="about"
+>
+<main>
+<header class="page-intro">
+  <div>
+<h1>Who am I?</h1>
+<p>My name is <strong>David</strong>. I’m from Romania, and I go by <strong>Unber</strong> online.</p>
+<p>I started out with networking and Linux. Early on, I got curious about how malware actually works.</p>
+<p>That question led me to C. These days, I’m something of a vulnerability researcher.</p>
+  </div>
+  <img src="/illustrations.svg#about" width="320" height="226" alt="">
+</header>
+<div class="profile-lists">
+<section><h2><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2m6 0h4"/></svg>Skills</h2><ul class="skills">
+  <li>Exploit development</li>
+  <li>Reverse engineering</li>
+  <li>Vulnerability discovery</li>
+  <li>Source code auditing</li>
+  <li>Low-level programming</li>
+  <li>Networking</li></ul></section>
+<section><h2><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>Languages</h2><ul class="languages">
+  <li>C</li>
+  <li>ASM (x86/x64)</li>
+  <li>Rust</li>
+  <li>Python</li></ul></section>
+</div>
+</main>
+</BaseLayout>

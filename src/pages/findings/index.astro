@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const findings = (await getCollection("findings")).sort((a, b) => a.data.order - b.data.order);
+const latest = findings[0];
+const entries = findings.slice(1);
+if (!latest) throw new Error("Expected at least one finding");
+---
+
+<BaseLayout
+  title="Findings"
+  description="Vulnerability research findings and write-ups by Unber."
+  preview="findings"
+  canonicalPath="/findings/"
+  activePage="findings"
+>
+<main id="findings">
+<h1>Findings</h1>
+<p>Notes and write-ups on vulnerabilities and research.</p>
+  <a class="latest" href={`/findings/${latest.id}/`}>
+    <svg class="stack" viewBox="0 0 180 170" aria-hidden="true" stroke="currentColor" stroke-width="1.25" fill="var(--paper)">
+      <path stroke="var(--ink)" stroke-dasharray="3 4" d="M90 10V160M14 50V118M166 50V118"/>
+      <defs><g id="sheet"><path d="M14 112L90 73 166 112V118L90 157 14 118Z"/><path fill="none" d="M14 112L90 151 166 112 M90 151V157"/></g></defs>
+      <g class="layer base"><use href="#sheet"/></g>
+      <g class="layer middle"><use href="#sheet" y="-30"/></g>
+      <g class="layer top">
+        <use href="#sheet" y="-60"/>
+        <path stroke-width="3" fill="none" d="M83 38L59 41 65 54M115 49L121 62 96 65M85 62L96 42"/>
+      </g>
+    </svg>
+    <span class="kicker">Latest finding</span>
+    <strong>{latest.data.listTitle}</strong>
+    <time datetime={latest.data.published}>{latest.data.published}</time>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+<ul class="entries">
+  {entries.map(entry => (
+    <li class="flex items-baseline gap-[2em] border-t border-solid border-rule py-[1.25em] max-[610px]:block max-[610px]:py-[1em]">
+      <time class="shrink-0 text-[#c5c5c5] text-[.9em] tabular-nums max-[610px]:mb-[.35em] max-[610px]:block" datetime={entry.data.published}>{entry.data.published}</time>
+      <a href={`/findings/${entry.id}/`}>{entry.data.listTitle}</a>
+    </li>
+  ))}
+</ul>
+</main>
+</BaseLayout>

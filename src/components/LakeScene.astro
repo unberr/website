@@ -1,0 +1,28 @@
+---
+import { createSceneMarkup } from "../lib/artwork";
+
+// Render the procedural artwork at build time so the page has no client-side
+// HTML injection and stays readable before hydration.
+const sceneMarkup = createSceneMarkup();
+---
+
+<div class="landscape">
+  <svg
+    class="scene"
+    viewBox="0 0 720 250"
+    preserveAspectRatio="xMidYMid slice"
+    role="img"
+    aria-label="A cabin by a mountain lake under a starry sky"
+    set:html={sceneMarkup}
+  ></svg>
+  <button class="motion" type="button" aria-label="Pause landscape animation" hidden>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"></path>
+      <path class="play" d="M3 2l11 6-11 6z"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  import "../scripts/lake";
+</script>

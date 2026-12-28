@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 226" fill="#0e0e0e" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .scene { display:none }
+    .scene:target { display:inline }
+    .line { fill:none }
+    .thin { stroke-width:1.35 }
+    .solid { fill:#fff;stroke:none }
+    .side { fill:#282828 }
+  </style>
+  <defs>
+    <path id="star" class="solid" d="M0-9 Q1-1 7 0 Q1 1 0 9 Q-1 1-7 0 Q-1-1 0-9"/>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle r=".9" cx="4" cy="4" fill="#595959" stroke="none"/>
+    </pattern>
+    <g id="sky">
+      <circle cx="169" cy="114" r="103" fill="url(#dots)" stroke="none"/>
+      <use href="#star" x="48" y="71"/><use href="#star" x="286" y="123"/>
+      <use href="#star" x="196" y="24"/>
+      <path class="line thin" d="M72 38h8m-4-4v8m197 30h8m-4-4v8M29 135h8m-4-4v8"/>
+      <circle cx="228" cy="44" r="2" class="solid"/>
+      <circle cx="53" cy="108" r="1.7" class="solid"/>
+    </g>
+    <!-- Original desktop computer from the profile tile, with a vented case. -->
+    <g id="mac">
+      <path class="side" d="M1 102l20-9h80v13l-21 9H1z"/>
+      <path d="M5 99h75v16H5z"/>
+      <path class="side" d="M78 0l24 12q4 2 4 7v72q0 4-4 6l-24 10z"/>
+      <rect width="83" height="107" rx="6"/>
+      <rect x="10" y="10" width="63" height="58" rx="10" class="side"/>
+      <path class="line thin" d="M16 28v-5q0-6 7-6h7M94 26v14m5-12v14m-10-18v14M90 90l10-4m-10-2 10-4m-10-2 10-4"/>
+      <path d="M31 33v7m21-7v7" stroke-width="4"/>
+      <path d="M34 48q8 11 16 0M45 87h25m-56 0h6" class="line" stroke-width="3"/>
+      <circle cx="15" cy="98" r="1.6" class="solid"/>
+    </g>
+    <g id="desk">
+      <path class="line thin" d="M18 178h282M36 187h37m126 11h29m34-10h18"/>
+      <use href="#mac" x="111" y="61"/>
+      <path d="M88 173h98l-13 18H65z"/>
+      <path d="M65 191h108l13-18v6l-13 18H65z" class="side"/>
+      <path class="thin" stroke-dasharray="4 4" d="M90 178h84m-91 5h86"/>
+      <path class="thin" d="M104 187h36"/>
+    </g>
+    <g id="file">
+      <path d="M0 0h47l16 16v58H0Z"/>
+      <path d="M47 0v16h16M9 55h45M9 64h30"/>
+      <path class="line" d="M22 22l-9 10 9 9m18-19 9 10-9 9m-6-22-6 25"/>
+    </g>
+    <g id="letter">
+      <rect x="-32" y="-20" width="64" height="41" rx="4"/>
+      <path class="line" d="M-30-18L-3 3q3 2 6 0l27-21m-61 36 22-20m40 20L9-2"/>
+    </g>
+    <g id="page">
+      <use href="#sky"/>
+      <path class="line thin" d="M35 186h231m-217 8h26m149 1h55"/>
+      <use href="#mac" x="80" y="70"/>
+      <path class="line" d="M63 85l-11-6m12 18-13 1"/>
+    </g>
+  </defs>
+
+  <g class="scene" id="about">
+    <use href="#sky"/><use href="#desk"/>
+    <path class="line" d="M69 151q1-34-14-49m13 38q3-18 17-25m-15 33q-11-21-26-21"/>
+    <path d="M66 125q5-22-17-30-1 22 17 30ZM74 132q22 0 22-24-24 3-22 24ZM58 140q-22 3-23-18 21 1 23 18Z"/>
+    <path d="M48 147h40v7H48zM51 154l5 23h24l5-23z"/>
+    <path d="M258 150q17-6 15 7t-16 11M229 147h32v21q0 9-9 9h-14q-9 0-9-9z"/>
+    <path class="line thin" d="M239 138c9-11-12-13 0-26m9 26c11-10-8-16 3-22"/>
+    <path d="M140 47l-7-13m20 11 1-18m12 21 8-11"/>
+  </g>
+
+  <g class="scene" id="contact">
+    <use href="#sky"/>
+    <path class="line thin" stroke-dasharray="5 6" d="M53 152C-3 73 145-2 157 55c7 38-79 13-27-10 29-13 67 19 96 10"/>
+    <path d="M198 50l80-29-28 66-15-23-15 12 1-19Z"/>
+    <path class="line" d="M221 57l57-36-43 43-14-7"/>
+    <path class="line thin" d="M33 193h246m-219 8h47m80 3h43"/>
+    <use href="#mac" x="94" y="77"/>
+    <use href="#letter" transform="translate(78 169) rotate(-13) scale(.8)"/>
+    <path d="M168 127l43-30 47 30v65h-90z"/>
+    <path d="M178 109h69v69h-69z"/>
+    <path class="solid" d="M212 140l-11-11c-8-10 6-16 11-7 5-9 19-3 11 7z"/>
+    <path d="M168 127l45 34 45-34v65h-90z"/>
+    <path d="M168 192l39-35q6-5 12 0l39 35z"/>
+  </g>
+
+  <g class="scene" id="template">
+    <use href="#page"/>
+    <use href="#file" transform="translate(213 77) rotate(13)"/>
+    <use href="#file" transform="translate(193 84) rotate(4)"/>
+    <path d="M145 141h30l9 9h74l-10 36h-97Z"/>
+    <path d="M151 186l10-27h99l-12 27Z" class="side"/>
+    <path d="M219 63l-4-13m15 12 5-14m5 21 11-6"/>
+  </g>
+
+  <g class="scene" id="merge">
+    <use href="#page"/>
+    <g class="line">
+      <path d="M203 93v22q0 13 13 13h20q13 0 13 13v13m0-60v61m-9-10 9 10 9-10"/>
+      <circle cx="203" cy="81" r="11"/><circle cx="249" cy="81" r="11"/>
+      <circle cx="249" cy="174" r="11"/>
+    </g>
+    <path d="M158 176l51-43 7 9-51 43Z"/>
+    <circle cx="219" cy="126" r="26" fill="none" stroke-width="5"/>
+  </g>
+
+  <g class="scene" id="component">
+    <use href="#page"/>
+    <g transform="translate(215 64) rotate(11)">
+      <path d="M-30 0h60v49h-60Z"/>
+      <path class="line" d="M-30 11h60M-23 6h1m6 0h1m6 0h1m-2 16-8 8 8 8m20-16 8 8-8 8M3 19l-6 22"/>
+    </g>
+    <path class="line" d="M248 141q12-8 8-26m-8 4 8-6 8 5"/>
+    <path d="M164 125h62v60h-62z"/>
+    <path d="M175 136h40v38h-40zM181 145h26m-26 9h26m-26 9h16"/>
+  </g>
+
+  <g class="scene" id="tags">
+    <use href="#page"/>
+    <path d="M188 101l20-32h33l20 32-37 51Z" class="side"/>
+    <path d="M193 82h39l26 26v38l-65-1Z"/>
+    <path d="M160 163l49-59 35 4 12 35-51 53Z"/>
+    <circle cx="233" cy="125" r="5"/>
+    <path class="line" d="M234 124C294 62 242 52 224 66M186 146l-1 14 14-1m9-28 13-1-1 13m-22-5 9 15"/>
+  </g>
+
+  <g class="scene" id="stream">
+    <use href="#page"/>
+    <path d="M118 157h47v-41q0-20 20-20h60v65q0 24-23 24h-84q-20 0-20-28Z"/>
+    <path d="M183 96q17 0 17 18h64q0-18-19-18ZM138 185q27 0 27-28h41q0 28 17 28Z" class="side"/>
+    <path class="line" d="M179 127h54m-54 9h43m-43 9h51"/>
+    <path class="line thin" d="M202 81h38m-29-9h42m-28-9h33"/>
+  </g>
+</svg>

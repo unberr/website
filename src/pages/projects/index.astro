@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hills from "../../components/Hills.astro";
+import Mascot from "../../components/Mascot.astro";
+---
+
+<BaseLayout
+  title="Projects"
+  description="Projects by Unber. Coming soon."
+  preview="projects"
+  canonicalPath="/projects/"
+  activePage="projects"
+>
+<main id="projects">
+  <h1>Projects</h1>
+  <div class="intro">
+    <Hills />
+    <Mascot markDefs={true} />
+    <p>Coming soon</p>
+  </div>
+</main>
+</BaseLayout>
