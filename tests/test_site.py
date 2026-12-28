@@ -9,7 +9,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from serve import DIST as OUT, PUBLIC, PortfolioHandler
 
-ORIGIN = (os.environ.get('SITE_URL') or 'https://unberdavid.com').rstrip('/')
+ORIGIN = (os.environ.get('SITE_URL') or 'https://unber.dev').rstrip('/')
 CSP = (
     "default-src 'none'; script-src 'self'; "
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "

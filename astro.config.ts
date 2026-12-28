@@ -3,7 +3,7 @@ import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
 import { satteri } from "@astrojs/markdown-satteri";
 
-const configuredOrigin = process.env.SITE_URL ?? "https://unberdavid.com";
+const configuredOrigin = process.env.SITE_URL ?? "https://unber.dev";
 let site: string;
 try {
   const parsed = new URL(configuredOrigin);
